@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Diviner Profile — CYAN's magician world</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <div class="header-content">
+        <div class="brand">
+          <div class="brand-logo">✨</div>
+          <h2 class="brand-title">CYAN's magician world</h2>
+        </div>
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="final-homework.html">Home</a></li>
+          <li><a class="nav-link" href="tarot.html">Tarot</a></li>
+          <li><a class="nav-link" href="community.html">Community</a></li>
+          <li><a class="nav-link" href="diviners.html">Diviners</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="divinerProfile" style="max-width:900px;margin:28px auto;padding:0 20px;">
+      <div id="profileRoot">Loading profile…</div>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      function qs(name) {
+        const url = new URL(window.location.href);
+        return url.searchParams.get(name);
+      }
+      
+      function loadProfile() {
+        const idParam = qs('id');
+        // If opened without an id, go back to home (index)
+        if(!idParam){
+          window.location.href = 'index.html';
+          return;
+        }
+        
+        const id = Number(idParam);
+        const root = document.getElementById('profileRoot');
+        
+        // 使用简化的方法加载数据
+        fetch('data/diviners.json')
+          .then(response => {
+            if (!response.ok) {
+              throw new Error('Network response was not ok');
+            }
+            return response.json();
+          })
+          .then(list => {
+            const d = list.find(x => x.id === id);
+            if(!d){
+              root.innerHTML = '<p>Diviner not found. <a href="diviners.html" style="background-color: #fff; color: #6a1b9a; border: 1px solid rgba(106,27,154,0.2); border-radius: 5px; padding: 6px 12px; text-decoration: none; display: inline-block;">Back to list</a></p>';
+              return;
+            }
+            
+            // 生成简化的个人资料页面
+            root.innerHTML = `
+              <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <img src="${d.avatar}" alt="${d.name}" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;">
+                <h1>${d.name}</h1>
+                <p><strong>Specialty:</strong> ${d.specialty}</p>
+                <p><strong>Status:</strong> ${d.status}</p>
+                <p><strong>Rating:</strong> ${d.rating} / 5</p>
+                <p><strong>Price:</strong> $${d.price} per session</p>
+                
+                <div style="margin-top: 20px; text-align: left;">
+                  <h2>About</h2>
+                  <p>${d.bio}</p>
+                  <p>With years of experience in the mystical arts, I bring wisdom and insight to every reading. I specialize in ${d.specialty.toLowerCase()} and provide guidance with empathy and clarity.</p>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: left;">
+                  <h2>Availability</h2>
+                  <p>${d.availability}</p>
+                </div>
+                
+                <div style="margin-top: 30px; display: flex; justify-content: center; gap: 20px;">
+                  <button id="bookSessionBtn" style="padding: 10px 20px; background-color: #6a1b9a; color: white; border: none; border-radius: 5px; cursor: pointer;">Book a Session</button>
+                  <a href="diviners.html" style="padding: 10px 20px; background-color: #fff; color: #6a1b9a; border: 1px solid rgba(106,27,154,0.2); border-radius: 5px; text-decoration: none; cursor: pointer;">Back to List</a>
+                </div>
+              </div>
+            `;
+          })
+          .catch(err => {
+            console.error('Error loading profile:', err);
+            root.innerHTML = '<p>Failed to load profile. <a href="diviners.html" style="background-color: #fff; color: #6a1b9a; border: 1px solid rgba(106,27,154,0.2); border-radius: 5px; padding: 6px 12px; text-decoration: none; display: inline-block;">Try again</a></p>';
+          });
+      }
+      
+      // 确保DOM加载完成后执行
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadProfile);
+      } else {
+        // 已经加载完成，直接执行
+        loadProfile();
+      }
+    })();
+  </script>
+  
+  <script>
+    // Add event listener for Book a Session button
+    document.addEventListener('click', function(e) {
+      if (e.target.id === 'bookSessionBtn' || e.target.closest('#bookSessionBtn')) {
+        // Show sign up first modal
+        const modal = document.createElement('div');
+        modal.style.cssText = `
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0,0,0,0.5);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          z-index: 9999;
+          font-family: Arial, sans-serif;
+        `;
+        
+        const modalContent = document.createElement('div');
+        modalContent.style.cssText = `
+          background: white;
+          padding: 20px 30px;
+          border-radius: 8px;
+          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+          text-align: center;
+          min-width: 300px;
+        `;
+        
+        const modalTitle = document.createElement('div');
+        modalTitle.textContent = 'Message';
+        modalTitle.style.cssText = `
+          font-weight: bold;
+          margin-bottom: 15px;
+          font-size: 18px;
+        `;
+        
+        const modalText = document.createElement('div');
+        modalText.textContent = 'please sign up first';
+        modalText.style.marginBottom = '20px';
+        
+        const okButton = document.createElement('button');
+        okButton.textContent = 'OK';
+        okButton.style.cssText = `
+          background: #6c63ff;
+          color: white;
+          border: none;
+          padding: 8px 20px;
+          border-radius: 4px;
+          cursor: pointer;
+          font-size: 16px;
+        `;
+        
+        okButton.addEventListener('click', function() {
+          document.body.removeChild(modal);
+        });
+        
+        modalContent.appendChild(modalTitle);
+        modalContent.appendChild(modalText);
+        modalContent.appendChild(okButton);
+        modal.appendChild(modalContent);
+        document.body.appendChild(modal);
+      }
+    });
+  </script>
+</body>
+</html>

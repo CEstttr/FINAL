@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Divination, originating from a magician. you can communicate with your soul and find what hide deeply in your heart.">
+  <title>CYAN's magician world | Divination, originating from a magician.</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.ico">
+</head>
+<body id="page-home">
+  <header class="header">
+    <div class="header-container">
+      <div class="header-content">
+        <div class="brand">
+          <div class="brand-logo">✨</div>
+          <h2 class="brand-title">CYAN's magician world</h2>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+          <li class="nav-item"><a href="tarot.html" class="nav-link">Tarot</a></li>
+          <li class="nav-item"><a href="community.html" class="nav-link">Community</a></li>
+          <li class="nav-item"><a href="market.html" class="nav-link">Market</a></li>
+          <li class="nav-item"><a href="diviners.html" class="nav-link">Diviners</a></li>
+          <li class="search-icon-container" style="position: relative;">
+            <a href="#" class="nav-link" id="searchIcon" style="color: #6c63ff; text-decoration: none;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </a>
+            <div id="searchDropdown" style="display: none; position: absolute; top: 100%; left: 0; z-index: 1000; background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+              <label for="searchDivinerHome" style="display: block; margin-bottom: 8px; font-size: 14px;">Search diviner by name</label>
+              <div style="display: flex; gap: 8px;">
+                <input id="searchDivinerHome" type="search" placeholder="Search tarot diviner's name..." style="flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                <button id="searchBtnHome" style="padding: 8px 12px; background: #6c63ff; color: white; border: none; border-radius: 4px; cursor: pointer;">Search</button>
+              </div>
+              <ul id="searchSuggestionsHome" style="margin-top: 10px; padding: 0; list-style: none; max-height: 200px; overflow-y: auto;" aria-hidden="true"></ul>
+            </div>
+          </li>
+          <li style="position: relative;">
+            <a href="#" class="nav-link" id="userIcon" style="color: #6c63ff; text-decoration: none; margin-left: 8px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </a>
+            <div id="userMenu" style="display: none; position: absolute; top: 100%; right: 0; z-index: 1000; background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px 0; min-width: 180px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+              <a href="#" id="loginBtn" class="menu-item" style="display: block; padding: 10px 16px; color: #444; text-decoration: none; transition: background-color 0.2s;">Log in</a>
+              <a href="#" id="signupBtn" class="menu-item" style="display: block; padding: 10px 16px; color: #444; text-decoration: none; transition: background-color 0.2s;">Sign up</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    // Toggle user menu when clicking on user icon
+    document.getElementById('userIcon').addEventListener('click', function(e) {
+      e.preventDefault();
+      const userMenu = document.getElementById('userMenu');
+      userMenu.style.display = userMenu.style.display === 'none' ? 'block' : 'none';
+      
+      // Close search dropdown if open
+      const searchDropdown = document.getElementById('searchDropdown');
+      if (searchDropdown && searchDropdown.style.display === 'block') {
+        searchDropdown.style.display = 'none';
+      }
+    });
+
+    // Toggle search dropdown when clicking on search icon
+    document.getElementById('searchIcon').addEventListener('click', function(e) {
+      e.preventDefault();
+      const searchDropdown = document.getElementById('searchDropdown');
+      searchDropdown.style.display = searchDropdown.style.display === 'none' ? 'block' : 'none';
+      
+      // Close user menu if open
+      const userMenu = document.getElementById('userMenu');
+      if (userMenu && userMenu.style.display === 'block') {
+        userMenu.style.display = 'none';
+      }
+      
+      // Focus on search input when dropdown opens
+      if (searchDropdown.style.display === 'block') {
+        setTimeout(() => {
+          const searchInput = document.getElementById('searchDivinerHome');
+          if (searchInput) searchInput.focus();
+        }, 100);
+      }
+    });
+
+    // Close menus when clicking outside
+    document.addEventListener('click', function(e) {
+      const userIcon = document.getElementById('userIcon');
+      const userMenu = document.getElementById('userMenu');
+      const searchIcon = document.getElementById('searchIcon');
+      const searchDropdown = document.getElementById('searchDropdown');
+      
+      // Close user menu if clicked outside
+      if (!userIcon.contains(e.target) && !userMenu.contains(e.target)) {
+        userMenu.style.display = 'none';
+      }
+      
+      // Close search dropdown if clicked outside
+      if (!searchIcon.contains(e.target) && !searchDropdown.contains(e.target)) {
+        searchDropdown.style.display = 'none';
+      }
+    });
+  </script>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1>Divination, originating from a magician</h1>
+          <p class="lead">Connect with your inner self and discover what hides deep in your heart.</p>
+          <p class="lead">Simple, respectful, and welcoming.</p>
+        </div>
+        <div class="hero-media">
+          <img src="public/images/1.jpg" alt="hero image">
+        </div>
+      </div>
+    </section>
+
+    <!-- Search + Top10 (below hero, above features) -->
+    <section class="search-topten">
+      <div class="search-box">
+        <label for="searchDiviner">Search diviner by name</label>
+        <div class="search-row">
+          <input id="searchDiviner" type="search" placeholder="Search tarot diviner's name..." autocomplete="off">
+          <div class="search-actions">
+            <button id="searchBtn" class="button">Search</button>
+            <button id="cancelBtn" class="button secondary">Cancel</button>
+          </div>
+        </div>
+        <ul id="searchSuggestions" class="suggestions" aria-hidden="true"></ul>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" aria-label="Core features">
+      <div class="feature-card">
+        <h3>Basic Tarot</h3>
+        <p>Self-service 3-card Tarot draws for beginners and enthusiasts.</p>
+        <a class="cta-button small" href="tarot.html">Try Tarot</a>
+      </div>
+      <div class="feature-card">
+        <h3>Community</h3>
+        <p>Share readings, discuss interpretations, and meet like-minded people.</p>
+        <a class="cta-button small" href="community.html">Enter Community</a>
+      </div>
+      <div class="feature-card">
+        <h3>Marketplace</h3>
+        <p>Buy and sell second-hand divination tools in a safe, verified environment.</p>
+        <a class="cta-button small" href="market.html">Browse Market</a>
+      </div>
+      <div class="feature-card">
+        <h3>Top Diviners</h3>
+        <p>Search the top-ranked diviners and view profiles to book sessions.</p>
+        <a class="cta-button small" href="diviners.html">View Diviners</a>
+      </div>
+    </section>
+
+    <!-- Top10 + Photo (above footer) -->
+    <section class="top10-photo">
+      <div class="top10-list">
+        <h4>Daily Top 10</h4>
+        <ol id="top10Ol"><!-- populated dynamically --></ol>
+      </div>
+      <div class="top10-photo">
+        <img src="public/images/2.jpg" alt="photo"/>
+      </div>
+    </section>
+
+    <script>
+      // Dynamically populate Daily Top 10 from data/diviners.json
+      (async function(){
+        try{
+          const res = await fetch('data/diviners.json');
+          const list = await res.json();
+          // sort by rating desc, verified first
+          list.sort((a,b)=> (b.rating - a.rating) || (a.status === 'Verified' ? -1 : 1));
+          const top = list.slice(0,10);
+          const ol = document.getElementById('top10Ol');
+          top.forEach(d=>{
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = `diviner.html?id=${d.id}`;
+            a.textContent = d.name;
+            li.appendChild(a);
+            ol.appendChild(li);
+          });
+        }catch(err){
+          console.error('Failed to load top10', err);
+        }
+      })();
+    </script>
+
+  </main>
+
+    <!-- Sign Up Modal (Email only) -->
+    <div id="signupModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center;">
+      <div style="background: white; border-radius: 12px; padding: 24px; width: 90%; max-width: 400px; box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h3 style="margin: 0; color: #333; font-size: 20px;">Sign Up</h3>
+          <button id="closeSignupModal" style="background: none; border: none; font-size: 24px; color: #999; cursor: pointer; padding: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">
+            ×
+          </button>
+        </div>
+        <form id="signupForm">
+          <div style="margin-bottom: 20px;">
+            <label for="signupEmail" style="display: block; margin-bottom: 8px; font-size: 14px; color: #555;">Email</label>
+            <input type="email" id="signupEmail" placeholder="Enter your email" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+          </div>
+          <div id="verificationCodeContainer" style="margin-bottom: 20px; display: none;">
+            <label for="verificationCode" style="display: block; margin-bottom: 8px; font-size: 14px; color: #555;">Verification Code</label>
+            <input type="text" id="verificationCode" placeholder="Enter verification code" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+          </div>
+          <button type="submit" id="getCodeBtn" style="width: 100%; padding: 12px; background-color: #6c63ff; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; transition: background-color 0.2s;">Get Verification Code</button>
+          <button type="button" id="submitCodeBtn" style="width: 100%; padding: 12px; background-color: #6c63ff; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; transition: background-color 0.2s; display: none;">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Log In Modal (Email and Password) -->
+    <div id="loginModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center;">
+      <div style="background: white; border-radius: 12px; padding: 24px; width: 90%; max-width: 400px; box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h3 style="margin: 0; color: #333; font-size: 20px;">Log In</h3>
+          <button id="closeLoginModal" style="background: none; border: none; font-size: 24px; color: #999; cursor: pointer; padding: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;">
+            ×
+          </button>
+        </div>
+        <form id="loginForm">
+          <div style="margin-bottom: 20px;">
+            <label for="loginEmail" style="display: block; margin-bottom: 8px; font-size: 14px; color: #555;">Email</label>
+            <input type="email" id="loginEmail" placeholder="Enter your email" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+          </div>
+          <div style="margin-bottom: 20px;">
+            <label for="loginPassword" style="display: block; margin-bottom: 8px; font-size: 14px; color: #555;">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px;">
+          </div>
+          <button type="submit" style="width: 100%; padding: 12px; background-color: #6c63ff; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; transition: background-color 0.2s;">Submit</button>
+        </form>
+      </div>
+    </div>
+
+  <footer id="footer">
+    <div class="footer-inner">
+      <p>Thanks for supporting this site. For questions contact: <a href="mailto:siyan.chen0130@outlook.com">siyan.chen0130@outlook.com</a></p>
+      <p>Feedback email: siyan.chen0130@outlook.com</p>
+    </div>
+  </footer>
+
+  <script>
+    // Custom alert function with English button
+    function customAlert(message) {
+      // Create overlay
+      const overlay = document.createElement('div');
+      overlay.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.3); z-index: 3000; display: flex; justify-content: center; align-items: center;';
+      
+      // Create alert box
+      const alertBox = document.createElement('div');
+      alertBox.style.cssText = 'background: white; border-radius: 8px; padding: 50px; width: 98%; max-width: 700px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);';
+      
+      // Create message
+      const messageDiv = document.createElement('div');
+      messageDiv.textContent = message;
+      messageDiv.style.cssText = 'margin-bottom: 40px; font-size: 20px;';
+      
+      // Create OK button
+      const okButton = document.createElement('button');
+      okButton.textContent = 'OK';
+      okButton.style.cssText = 'padding: 8px 24px; background-color: #6c63ff; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; display: block; margin-left: auto;';
+      
+      // Add event listener to OK button
+      okButton.addEventListener('click', function() {
+        document.body.removeChild(overlay);
+      });
+      
+      // Assemble alert
+      alertBox.appendChild(messageDiv);
+      alertBox.appendChild(okButton);
+      overlay.appendChild(alertBox);
+      document.body.appendChild(overlay);
+    }
+    
+    // Modal functionality
+    const signupModal = document.getElementById('signupModal');
+    const loginModal = document.getElementById('loginModal');
+    const signupBtn = document.getElementById('signupBtn');
+    const loginBtn = document.getElementById('loginBtn');
+    const closeSignupModal = document.getElementById('closeSignupModal');
+    const closeLoginModal = document.getElementById('closeLoginModal');
+    const signupForm = document.getElementById('signupForm');
+    const loginForm = document.getElementById('loginForm');
+
+    // Show sign up modal
+    signupBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      signupModal.style.display = 'flex';
+      // Close user menu when modal opens
+      document.getElementById('userMenu').style.display = 'none';
+    });
+
+    // Show log in modal
+    loginBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      loginModal.style.display = 'flex';
+      // Close user menu when modal opens
+      document.getElementById('userMenu').style.display = 'none';
+    });
+
+    // Close sign up modal and reset form
+    closeSignupModal.addEventListener('click', function() {
+      signupModal.style.display = 'none';
+      // Reset form for next use
+      signupForm.reset();
+      document.getElementById('verificationCodeContainer').style.display = 'none';
+      document.getElementById('getCodeBtn').style.display = 'block';
+      document.getElementById('submitCodeBtn').style.display = 'none';
+    });
+
+    // Close log in modal
+    closeLoginModal.addEventListener('click', function() {
+      loginModal.style.display = 'none';
+    });
+
+    // Close modals when clicking outside
+    window.addEventListener('click', function(e) {
+      if (e.target === signupModal) {
+        signupModal.style.display = 'none';
+        // Reset form for next use
+        signupForm.reset();
+        document.getElementById('verificationCodeContainer').style.display = 'none';
+        document.getElementById('getCodeBtn').style.display = 'block';
+        document.getElementById('submitCodeBtn').style.display = 'none';
+      }
+      if (e.target === loginModal) {
+        loginModal.style.display = 'none';
+      }
+    });
+
+    // Prevent form submission (for demo purposes)
+     // First step: Get verification code
+     signupForm.addEventListener('submit', function(e) {
+       e.preventDefault();
+       customAlert('Magician is stealing your verification code, please input it quickly...');
+       
+       // Show verification code input and change button
+       document.getElementById('verificationCodeContainer').style.display = 'block';
+       document.getElementById('getCodeBtn').style.display = 'none';
+       document.getElementById('submitCodeBtn').style.display = 'block';
+     });
+     
+     // Second step: Submit verification code
+     document.getElementById('submitCodeBtn').addEventListener('click', function() {
+       const verificationCode = document.getElementById('verificationCode').value;
+       if (verificationCode) {
+         customAlert('Sign up successful with code: ' + verificationCode);
+         signupModal.style.display = 'none';
+         
+         // Reset form for next use
+         signupForm.reset();
+         document.getElementById('verificationCodeContainer').style.display = 'none';
+         document.getElementById('getCodeBtn').style.display = 'block';
+         document.getElementById('submitCodeBtn').style.display = 'none';
+       } else {
+         customAlert('Please enter verification code');
+       }
+     });
+
+    loginForm.addEventListener('submit', function(e) {
+       e.preventDefault();
+       customAlert('Log in form submitted!');
+       loginModal.style.display = 'none';
+     });
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+[
+  {
+    "id": 1,
+    "name": "Mystic Anna",
+    "specialty": "Tarot",
+    "price": 30,
+    "status": "Verified",
+    "rating": 4.9,
+    "bio": "Specializes in relationship and career readings with a gentle, intuitive approach.",
+    "avatar": "public/images/5.jpg",
+    "availability": "Weekdays 14:00-20:00"
+  },
+  {
+    "id": 2,
+    "name": "Oracle Ben",
+    "specialty": "Runes",
+    "price": 25,
+    "status": "Verified",
+    "rating": 4.7,
+    "bio": "Practical rune readings focused on decision-making and clarity.",
+    "avatar": "public/images/6.jpeg",
+    "availability": "Weekends 10:00-17:00"
+  },
+  {
+    "id": 3,
+    "name": "Tarot Rose",
+    "specialty": "Tarot",
+    "price": 35,
+    "status": "Pending",
+    "rating": 4.6,
+    "bio": "Uses archetypal storytelling to help clients find meaning in their readings.",
+    "avatar": "public/images/7.png",
+    "availability": "Mon/Wed/Fri 18:00-22:00"
+  },
+  {
+    "id": 4,
+    "name": "Luna Reader",
+    "specialty": "Astrology",
+    "price": 40,
+    "status": "Verified",
+    "rating": 4.8,
+    "bio": "Combines natal chart readings with tarot for a layered interpretation.",
+    "avatar": "public/images/8.jpg",
+    "availability": "Tue/Thu 12:00-18:00"
+  },
+  {
+    "id": 5,
+    "name": "Sage Li",
+    "specialty": "I Ching",
+    "price": 28,
+    "status": "Verified",
+    "rating": 4.5,
+    "bio": "Experienced in classical divination methods and ethical counsel.",
+    "avatar": "public/images/9.jpeg",
+    "availability": "By appointment"
+  },
+  {
+    "id": 6,
+    "name": "Crystal Kate",
+    "specialty": "Crystal & Energy",
+    "price": 22,
+    "status": "Pending",
+    "rating": 4.4,
+    "bio": "Holistic approach combining crystals and chakra balancing.",
+    "avatar": "public/images/10.jpg",
+    "availability": "Weekdays 09:00-12:00"
+  },
+  {
+    "id": 7,
+    "name": "Divine Max",
+    "specialty": "Mediumship",
+    "price": 60,
+    "status": "Verified",
+    "rating": 4.9,
+    "bio": "Sensitive medium focused on compassionate communication.",
+    "avatar": "public/images/11.webp",
+    "availability": "Evenings by appointment"
+  },
+  {
+    "id": 8,
+    "name": "Fortune Lin",
+    "specialty": "Numerology",
+    "price": 26,
+    "status": "Verified",
+    "rating": 4.3,
+    "bio": "Helps clients understand life cycles through numbers.",
+    "avatar": "public/images/12.webp",
+    "availability": "Weekends 13:00-19:00"
+  },
+  {
+    "id": 9,
+    "name": "Seeker Zoe",
+    "specialty": "Tarot & Coaching",
+    "price": 32,
+    "status": "Pending",
+    "rating": 4.2,
+    "bio": "Integrates coaching techniques with tarot for practical outcomes.",
+    "avatar": "public/images/13.webp",
+    "availability": "Mon-Fri 16:00-20:00"
+  },
+  {
+    "id": 10,
+    "name": "Ethereal Eve",
+    "specialty": "Oracle Cards",
+    "price": 24,
+    "status": "Verified",
+    "rating": 4.6,
+    "bio": "Gentle guidance using oracle cards and intuition.",
+    "avatar": "public/images/14.jpg",
+    "availability": "Flexible"
+  },
+  {
+    "id": 11,
+    "name": "Moon Archer",
+    "specialty": "Tarot",
+    "price": 29,
+    "status": "Verified",
+    "rating": 4.5,
+    "bio": "Focused on spiritual development and ritual work.",
+    "avatar": "public/images/15.webp",
+    "availability": "Thu-Sun 14:00-21:00"
+  },
+  {
+    "id": 12,
+    "name": "Hazel Green",
+    "specialty": "Herbal Divination",
+    "price": 20,
+    "status": "Pending",
+    "rating": 4.1,
+    "bio": "Uses plant lore and scrying for grounded readings.",
+    "avatar": "public/images/16.jpg",
+    "availability": "Weekdays afternoons"
+  },
+  {
+    "id": 13,
+    "name": "Nocturne Kai",
+    "specialty": "Dream Interpretation",
+    "price": 27,
+    "status": "Verified",
+    "rating": 4.7,
+    "bio": "Specialist in working with dream symbols and patterns.",
+    "avatar": "public/images/17.jpg",
+    "availability": "Night hours by appointment"
+  },
+  {
+    "id": 14,
+    "name": "Solara Mei",
+    "specialty": "Astrology & Tarot",
+    "price": 45,
+    "status": "Verified",
+    "rating": 4.9,
+    "bio": "Combines astrology and tarot for deep timing insights.",
+    "avatar": "public/images/18.jpg",
+    "availability": "Weekends only"
+  },
+  {
+    "id": 15,
+    "name": "River Finn",
+    "specialty": "Geomancy",
+    "price": 33,
+    "status": "Pending",
+    "rating": 4.0,
+    "bio": "Traditional geomancy with pragmatic advice.",
+    "avatar": "public/images/19.jpg",
+    "availability": "By appointment"
+  },
+  {
+    "id": 16,
+    "name": "Aurora Dawn",
+    "specialty": "Palmistry",
+    "price": 29,
+    "status": "Verified",
+    "rating": 4.6,
+    "bio": "Reads life lines and character traits through palm analysis.",
+    "avatar": "public/images/20.webp",
+    "availability": "Weekdays 10:00-16:00"
+  },
+  {
+    "id": 17,
+    "name": "Shadow Sage",
+    "specialty": "Shadow Work",
+    "price": 42,
+    "status": "Verified",
+    "rating": 4.8,
+    "bio": "Helps clients integrate shadow aspects for personal growth.",
+    "avatar": "public/images/21.png",
+    "availability": "Evenings by appointment"
+  },
+  {
+    "id": 18,
+    "name": "Starlight Nova",
+    "specialty": "Angel Cards",
+    "price": 25,
+    "status": "Pending",
+    "rating": 4.4,
+    "bio": "Gentle guidance through angelic messages and signs.",
+    "avatar": "public/images/22.jpg",
+    "availability": "Weekends 12:00-18:00"
+  },
+  {
+    "id": 19,
+    "name": "Earth Whisperer",
+    "specialty": "Nature Divination",
+    "price": 31,
+    "status": "Verified",
+    "rating": 4.7,
+    "bio": "Connects clients with natural wisdom and environmental insights.",
+    "avatar": "public/images/23.webp",
+    "availability": "By appointment"
+  }
+]

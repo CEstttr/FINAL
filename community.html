@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Community — CYAN's magician world (prototype)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="page-community">
+  <header class="header">
+    <div class="header-container">
+      <div class="header-content">
+        <div class="brand">
+          <div class="brand-logo">✨</div>
+          <h2 class="brand-title">CYAN's magician world</h2>
+        </div>
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="final-homework.html">Home</a></li>
+          <li><a class="nav-link" href="tarot.html">Tarot</a></li>
+          <li><a class="nav-link" href="community.html">Community</a></li>
+          <li><a class="nav-link" href="market.html">Market</a></li>
+          <li><a class="nav-link" href="diviners.html">Diviners</a></li>
+          <li class="search-icon-container" style="position: relative;">
+            <a href="#" class="nav-link" id="searchIcon" style="color: #6c63ff; text-decoration: none;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </a>
+            <div id="searchDropdown" style="display: none; position: absolute; top: 100%; left: 0; z-index: 1000; background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+              <label for="searchDivinerCommunity" style="display: block; margin-bottom: 8px; font-size: 14px;">Search diviner by name</label>
+              <div style="display: flex; gap: 8px;">
+                <input id="searchDivinerCommunity" type="search" placeholder="Search tarot diviner's name..." style="flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                <button id="searchBtnCommunity" style="padding: 8px 12px; background: #6c63ff; color: white; border: none; border-radius: 4px; cursor: pointer;">Search</button>
+              </div>
+              <ul id="searchSuggestionsCommunity" style="margin-top: 10px; padding: 0; list-style: none; max-height: 200px; overflow-y: auto;" aria-hidden="true"></ul>
+            </div>
+          </li>
+          <li style="position: relative;">
+            <a href="#" class="nav-link" id="userIcon" style="color: #6c63ff; text-decoration: none; margin-left: 8px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </a>
+            <div id="userMenu" style="display: none; position: absolute; top: 100%; right: 0; z-index: 1000; background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px 0; min-width: 180px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+              <a href="#" class="menu-item" style="display: block; padding: 10px 16px; color: #444; text-decoration: none; transition: background-color 0.2s;">Log in</a>
+              <a href="#" class="menu-item" style="display: block; padding: 10px 16px; color: #444; text-decoration: none; transition: background-color 0.2s;">Sign up</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    // Toggle user menu when clicking on user icon
+    document.getElementById('userIcon').addEventListener('click', function(e) {
+      e.preventDefault();
+      const userMenu = document.getElementById('userMenu');
+      userMenu.style.display = userMenu.style.display === 'none' ? 'block' : 'none';
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function(e) {
+      const userIcon = document.getElementById('userIcon');
+      const userMenu = document.getElementById('userMenu');
+      if (!userIcon.contains(e.target) && !userMenu.contains(e.target)) {
+        userMenu.style.display = 'none';
+      }
+    });
+  </script>
+
+  <main id="main-content">
+    <section id="hero" style="padding: 60px 0 30px;">
+      <h1 style="margin-bottom: 20px;">Community</h1>
+      <p style="margin-top: 0;">Join our mystical community to share your divination experiences, questions,</p>
+      <p>and insights with like-minded magic enthusiasts.</p>
+    </section>
+
+    <section style="margin-top:18px;">
+      <div style="max-width:800px;margin:0 auto;">
+        <div id="newPostBox" style="background:#fff;padding:16px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+          <h3>New Post</h3>
+          <div style="margin-top:12px;">
+            <textarea id="postTextarea" placeholder="Share your thoughts..." style="width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;resize:none;min-height:80px;font-size:14px;cursor:pointer;background-color:transparent;border:1px dashed #ddd;">Share your thoughts...</textarea>
+          </div>
+        </div>
+
+        <!-- Post Editor Modal -->
+        <div id="postModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:1000;justify-content:center;align-items:center;">
+          <div style="background:#fff;padding:24px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.15);max-width:600px;width:90%;max-height:80vh;overflow-y:auto;">
+            <h2>Create New Post</h2>
+            <div style="margin-top:16px;">
+              <label for="postTitle" style="display:block;margin-bottom:8px;font-weight:bold;">Title</label>
+              <input type="text" id="postTitle" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;font-size:16px;" placeholder="Enter post title...">
+            </div>
+            <div style="margin-top:16px;">
+              <label for="postContent" style="display:block;margin-bottom:8px;font-weight:bold;">Content</label>
+              <textarea id="postContent" rows="8" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;font-size:16px;" placeholder="Share your divination or question..."></textarea>
+            </div>
+            <div style="margin-top:20px;display:flex;justify-content:flex-end;gap:12px;">
+              <button id="cancelPostBtn" class="button secondary">Cancel</button>
+              <button id="submitPostBtn" class="button">Post</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comments Modal -->
+        <div id="commentsModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:1000;justify-content:center;align-items:center;">
+          <div style="background:#fff;padding:24px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.15);max-width:600px;width:90%;max-height:80vh;overflow-y:auto;">
+            <h2 id="modalPostTitle">Comments</h2>
+            <div id="commentsList" style="margin:20px 0;">
+              <!-- Comments will be dynamically loaded here -->
+            </div>
+            <div style="margin-top:20px;">
+              <textarea id="newComment" rows="3" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;font-size:14px;" placeholder="Write your comment..."></textarea>
+              <button id="submitComment" class="button" style="margin-top:10px;">Comment</button>
+            </div>
+            <button id="closeCommentsBtn" class="button secondary" style="margin-top:15px;">Close</button>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <!-- Post 1: Divination Result Help -->
+          <div class="post" data-post-id="1" style="background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.08);margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;">
+                <div style="width:40px;height:40px;background:#E3F2FD;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:12px;">🔮</div>
+                <div>
+                  <h3 style="margin:0;font-weight:bold;color:#333;">Need help with divination results! Wheel of Fortune and Tower together</h3>
+                  <div style="font-size:12px;color:#999;margin-top:2px;">Sarah · 2 hours ago</div>
+                </div>
+              </div>
+            </div>
+            <p style="color:#555;line-height:1.6;margin-bottom:12px;">I did a three-card reading today and got the Lovers, Tower, and Wheel of Fortune cards. This combination is confusing me. I've actually been experiencing some changes in my relationship lately. Can any experienced friends help interpret the meaning of these three cards together?</p>
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+                <img src="public/images/恋人.png" alt="Lovers card" style="width:100px;height:150px;object-fit:cover;border-radius:8px;border:1px solid #eee;">
+                <img src="public/images/高塔.jpg" alt="Tower" style="width:100px;height:150px;object-fit:cover;border-radius:8px;border:1px solid #eee;">
+                <img src="public/images/命运之轮.webp" alt="Wheel of Fortune" style="width:100px;height:150px;object-fit:cover;border-radius:8px;border:1px solid #eee;">
+              </div>
+            <div style="display:flex;gap:16px;font-size:14px;color:#999;">
+              <span class="like-btn" data-post-id="1"><button style="background:none;border:none;cursor:pointer;color:#999;">👍 42</button></span>
+              <span class="comment-btn" data-post-id="1"><button style="background:none;border:none;cursor:pointer;color:#999;">💬 8</button></span>
+              <span>Share</span>
+            </div>
+          </div>
+
+          <!-- Post 2: Daily Divination Sharing -->
+          <div class="post" data-post-id="2" style="background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.08);margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;">
+                <div style="width:40px;height:40px;background:#FFF3E0;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:12px;">🌟</div>
+                <div>
+                  <h3 style="margin:0;font-weight:bold;color:#333;">Daily divination: A day of new opportunities</h3>
+                  <div style="font-size:12px;color:#999;margin-top:2px;">Michael · Today 09:30</div>
+                </div>
+              </div>
+            </div>
+            <p style="color:#555;line-height:1.6;margin-bottom:12px;">I drew a daily card this morning and got the Magician upright! I felt like today would be full of creativity and opportunities. Sure enough, I received a long-awaited job offer this morning. The Magician is really accurate! Sharing with everyone, hope your day is also fulfilling!</p>
+            <div style="display:flex;gap:16px;font-size:14px;color:#999;">
+              <span class="like-btn" data-post-id="2"><button style="background:none;border:none;cursor:pointer;color:#999;">👍 28</button></span>
+              <span class="comment-btn" data-post-id="2"><button style="background:none;border:none;cursor:pointer;color:#999;">💬 5</button></span>
+              <span>Share</span>
+            </div>
+          </div>
+
+          <!-- Post 3: Newbie Seeking Tool Recommendations -->
+          <div class="post" data-post-id="3" style="background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.08);margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;">
+                <div style="width:40px;height:40px;background:#E8F5E9;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:12px;">🌱</div>
+                <div>
+                  <h3 style="margin:0;font-weight:bold;color:#333;">[Newbie Help] Any tarot deck recommendations for beginners?</h3>
+                  <div style="font-size:12px;color:#999;margin-top:2px;">Xiao Li · Yesterday</div>
+                </div>
+              </div>
+            </div>
+            <p style="color:#555;line-height:1.6;margin-bottom:12px;">I'm just starting to get interested in tarot and want to learn, but there are so many decks on the market that I don't know which one to choose. Can any experienced friends recommend some decks suitable for beginners? Preferably ones with clear patterns and easy to understand. Also, are there any recommended introductory books or video courses?</p>
+            <img src="public/images/25.jpg" alt="Tarot beginner recommendation" style="width:100%;max-height:300px;object-cover;border-radius:8px;margin-bottom:12px;">
+            <div style="display:flex;gap:16px;font-size:14px;color:#999;">
+              <span class="like-btn" data-post-id="3"><button style="background:none;border:none;cursor:pointer;color:#999;">👍 16</button></span>
+              <span class="comment-btn" data-post-id="3"><button style="background:none;border:none;cursor:pointer;color:#999;">💬 12</button></span>
+              <span>Share</span>
+            </div>
+          </div>
+
+          <!-- Post 4: Sharing Divination Tips -->
+          <div class="post" data-post-id="4" style="background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.08);margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;">
+                <div style="width:40px;height:40px;background:#F3E5F5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:12px;">📚</div>
+                <div>
+                  <h3 style="margin:0;font-weight:bold;color:#333;">Sharing practical tips after a year of tarot study</h3>
+                  <div style="font-size:12px;color:#999;margin-top:2px;">Tarot Reader Luna · 3 days ago</div>
+                </div>
+              </div>
+            </div>
+            <p style="color:#555;line-height:1.6;margin-bottom:12px;">I've been studying tarot for over a year and want to share some practical tips:<br>1. Draw a card every day and record it to quickly improve your interpretation skills<br>2. Create your own card meaning notebook with personal feelings<br>3. Try different spreads, don't limit yourself to just the Celtic Cross<br>4. Combine intuition with card meanings when interpreting, don't just follow rigidly<br>Hope these help everyone!</p>
+            <div style="display:flex;gap:8px;margin-bottom:12px;">
+                <img src="public/images/23.jpg" alt="Tarot tips" style="width:100%;max-height:300px;object-cover;border-radius:8px;margin-bottom:12px;">
+              </div>
+            <div style="display:flex;gap:16px;font-size:14px;color:#999;">
+              <span class="like-btn" data-post-id="4"><button style="background:none;border:none;cursor:pointer;color:#999;">👍 67</button></span>
+              <span class="comment-btn" data-post-id="4"><button style="background:none;border:none;cursor:pointer;color:#999;">💬 18</button></span>
+              <span>Share</span>
+            </div>
+          </div>
+
+          <!-- Post 5: Sharing Life Insights -->
+          <div class="post" data-post-id="5" style="background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.08);margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;">
+                <div style="width:40px;height:40px;background:#E0F7FA;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:12px;">💭</div>
+                <div>
+                  <h3 style="margin:0;font-weight:bold;color:#333;">How tarot has changed my life</h3>
+                  <div style="font-size:12px;color:#999;margin-top:2px;">Spiritual Traveler · 1 week ago</div>
+                </div>
+              </div>
+            </div>
+            <p style="color:#555;line-height:1.6;margin-bottom:12px;">I've been working with tarot for two years now. It's not just a divination tool, but more like my spiritual mentor. Through tarot, I've learned to think more deeply about problems and to understand my inner self more clearly. Whenever I encounter confusion, tarot cards always give me some inspiration and help me find a new perspective. Thank you for this amazing tool!</p>
+            <div style="display:flex;gap:16px;font-size:14px;color:#999;">
+              <span class="like-btn" data-post-id="5"><button style="background:none;border:none;cursor:pointer;color:#999;">👍 53</button></span>
+              <span class="comment-btn" data-post-id="5"><button style="background:none;border:none;cursor:pointer;color:#999;">💬 9</button></span>
+              <span>Share</span>
+            </div>
+          </div>
+
+          <!-- Post 6: Seeking Help with Specific Issue -->
+          <div class="post" data-post-id="6" style="background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.08);margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;">
+                <div style="width:40px;height:40px;background:#FFEBEE;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:12px;">❓</div>
+                <div>
+                  <h3 style="margin:0;font-weight:bold;color:#333;">Career choice dilemma, seeking tarot interpretation</h3>
+                  <div style="font-size:12px;color:#999;margin-top:2px;">Confused · 2 weeks ago</div>
+                </div>
+              </div>
+            </div>
+            <p style="color:#555;line-height:1.6;margin-bottom:12px;">I'm recently facing a choice between two job opportunities: one is a stable large company with limited growth space, and the other is a challenging startup with good prospects. I did a tarot reading, but the results were somewhat ambiguous. Can any experienced friends help analyze the pros and cons of these two choices? Or are there better divination methods to help make decisions?</p>
+            <img src="public/images/24.jpg" alt="Career decision" style="width:100%;max-height:200px;object-cover;border-radius:8px;margin-bottom:12px;">
+            <div style="display:flex;gap:16px;font-size:14px;color:#999;">
+              <span class="like-btn" data-post-id="6"><button style="background:none;border:none;cursor:pointer;color:#999;">👍 34</button></span>
+              <span class="comment-btn" data-post-id="6"><button style="background:none;border:none;cursor:pointer;color:#999;">💬 21</button></span>
+              <span>Share</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  
+  <footer id="footer">
+    <div class="footer-inner">
+      <p>Thanks for supporting this site. For questions contact: <a href="mailto:siyan.chen0130@outlook.com">siyan.chen0130@outlook.com</a></p>
+      <p>Feedback email: siyan.chen0130@outlook.com</p>
+    </div>
+  </footer>
+  
+  <script>
+    // Current post ID for comments modal
+    let currentPostId = null;
+    
+    // Mock comments data
+    const commentsData = {
+      '1': [
+        { author: 'Tarot Master', content: 'This combination suggests a significant transformation in your relationship. The Lovers indicate connection, the Tower represents sudden change, and Wheel of Fortune shows destiny at work.', time: '1 hour ago' },
+        { author: 'Spiritual Guide', content: 'These cards often appear when a relationship is going through a major shift. Embrace the change rather than resist it.', time: '30 minutes ago' }
+      ],
+      '2': [
+        { author: 'Happy Reader', content: 'Congratulations on your job offer! The Magician is indeed a wonderful sign for new beginnings.', time: '2 hours ago' },
+        { author: 'Morning Person', content: 'I also draw daily cards. It really helps build a connection with the deck!', time: '1 hour ago' }
+      ],
+      '3': [
+        { author: 'Experienced Reader', content: 'I recommend the Rider-Waite-Smith deck for beginners. The imagery is clear and most books reference it.', time: '1 day ago' },
+        { author: 'Book Lover', content: 'Check out "Tarot for Beginners" by Barbara Moore. It\'s very accessible for new readers.', time: '12 hours ago' }
+      ],
+      '4': [
+        { author: 'New Student', content: 'Great tips! I\'ve started my own card journal and it\'s already helping.', time: '2 days ago' },
+        { author: 'Fellow Reader', content: 'I agree about trying different spreads. The Three-Card spread is also very versatile!', time: '1 day ago' }
+      ],
+      '5': [
+        { author: 'Mindful Soul', content: 'Beautifully expressed! Tarot truly is a journey of self-discovery.', time: '4 days ago' },
+        { author: 'Daily Practitioner', content: 'I\'ve had similar experiences. Tarot helps me reflect on my thoughts and emotions.', time: '3 days ago' }
+      ],
+      '6': [
+        { author: 'Career Advisor', content: 'Consider doing a specific career spread with positions for each option. It might give more clarity.', time: '1 week ago' },
+        { author: 'Risk Taker', content: 'I chose the startup path years ago and never regretted it, even though it was challenging.', time: '5 days ago' }
+      ]
+    };
+    
+    // Function to open post modal when textarea is clicked
+    document.getElementById('postTextarea').addEventListener('click', function() {
+      document.getElementById('postModal').style.display = 'flex';
+    });
+    
+    // Function to close post modal
+    document.getElementById('cancelPostBtn').addEventListener('click', function() {
+      document.getElementById('postModal').style.display = 'none';
+    });
+    // Function to submit post (just closes the modal for demo)
+    document.getElementById('submitPostBtn').addEventListener('click', function() {
+      // 使用自定义弹窗而不是浏览器默认alert，以确保文本一致性
+      const modal = document.createElement('div');
+      modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        font-family: Arial, sans-serif;
+      `;
+      
+      const modalContent = document.createElement('div');
+      modalContent.style.cssText = `
+        background: white;
+        padding: 20px 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        text-align: center;
+        min-width: 300px;
+      `;
+      
+      const modalTitle = document.createElement('div');
+      modalTitle.textContent = 'Message';
+      modalTitle.style.cssText = `
+        font-weight: bold;
+        margin-bottom: 15px;
+        font-size: 18px;
+      `;
+      
+      const modalText = document.createElement('div');
+      modalText.textContent = 'please sign up first';
+      modalText.style.marginBottom = '20px';
+      
+      const okButton = document.createElement('button');
+      okButton.textContent = 'OK';
+      okButton.style.cssText = `
+        background: #6c63ff;
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+      `;
+      
+      okButton.addEventListener('click', function() {
+        document.body.removeChild(modal);
+        document.getElementById('postModal').style.display = 'none';
+        // Clear form
+        document.getElementById('postTitle').value = '';
+        document.getElementById('postContent').value = '';
+      });
+      
+      modalContent.appendChild(modalTitle);
+      modalContent.appendChild(modalText);
+      modalContent.appendChild(okButton);
+      modal.appendChild(modalContent);
+      document.body.appendChild(modal);
+    });
+    
+    // Function to open comments modal
+    document.querySelectorAll('.comment-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        currentPostId = this.getAttribute('data-post-id');
+        const postTitle = document.querySelector(`.post[data-post-id="${currentPostId}"] h3`).textContent;
+        document.getElementById('modalPostTitle').textContent = `Comments: ${postTitle}`;
+        
+        // Load comments
+        const commentsList = document.getElementById('commentsList');
+        commentsList.innerHTML = '';
+        
+        if (commentsData[currentPostId] && commentsData[currentPostId].length > 0) {
+          commentsData[currentPostId].forEach(comment => {
+            const commentDiv = document.createElement('div');
+            commentDiv.style.padding = '12px 0';
+            commentDiv.style.borderBottom = '1px solid #eee';
+            commentDiv.innerHTML = `
+              <div style="font-weight:bold;margin-bottom:4px;">${comment.author}</div>
+              <div style="color:#555;margin-bottom:4px;">${comment.content}</div>
+              <div style="font-size:12px;color:#999;">${comment.time}</div>
+            `;
+            commentsList.appendChild(commentDiv);
+          });
+        } else {
+          commentsList.innerHTML = '<div style="color:#999;padding:20px 0;">No comments yet. Be the first to comment!</div>';
+        }
+        
+        document.getElementById('commentsModal').style.display = 'flex';
+      });
+    });
+    
+    // Function to close comments modal
+    document.getElementById('closeCommentsBtn').addEventListener('click', function() {
+      document.getElementById('commentsModal').style.display = 'none';
+    });
+    
+    // Function to submit comment
+    document.getElementById('submitComment').addEventListener('click', function() {
+      const commentText = document.getElementById('newComment').value.trim();
+      if (commentText && currentPostId) {
+        // Create new comment
+        const newComment = {
+          author: 'You',
+          content: commentText,
+          time: 'Just now'
+        };
+        
+        // Add to comments data
+        if (!commentsData[currentPostId]) {
+          commentsData[currentPostId] = [];
+        }
+        commentsData[currentPostId].unshift(newComment);
+        
+        // Update comment count
+        const commentCount = commentsData[currentPostId].length;
+        const commentBtn = document.querySelector(`.comment-btn[data-post-id="${currentPostId}"] button`);
+        commentBtn.textContent = `💬 ${commentCount}`;
+        
+        // Update comments list in modal
+        const commentsList = document.getElementById('commentsList');
+        const commentDiv = document.createElement('div');
+        commentDiv.style.padding = '12px 0';
+        commentDiv.style.borderBottom = '1px solid #eee';
+        commentDiv.innerHTML = `
+          <div style="font-weight:bold;margin-bottom:4px;">${newComment.author}</div>
+          <div style="color:#555;margin-bottom:4px;">${newComment.content}</div>
+          <div style="font-size:12px;color:#999;">${newComment.time}</div>
+        `;
+        
+        // Insert at top
+        if (commentsList.firstChild) {
+          commentsList.insertBefore(commentDiv, commentsList.firstChild);
+        } else {
+          commentsList.appendChild(commentDiv);
+        }
+        
+        // Clear textarea
+        document.getElementById('newComment').value = '';
+      }
+    });
+    
+    // Function to handle like button clicks
+    document.querySelectorAll('.like-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const postId = this.getAttribute('data-post-id');
+        const likeBtn = this.querySelector('button');
+        const likeCountText = likeBtn.textContent;
+        let likeCount = parseInt(likeCountText.match(/\d+/)[0]);
+        
+        // Check if already liked
+        if (likeBtn.style.color === 'rgb(233, 30, 99)') {
+          // Unlike
+          likeCount--;
+          likeBtn.style.color = '#999';
+          likeBtn.textContent = `👍 ${likeCount}`;
+        } else {
+          // Like
+          likeCount++;
+          likeBtn.style.color = 'rgb(233, 30, 99)';
+          likeBtn.textContent = `👍 ${likeCount}`;
+        }
+      });
+    });
+    
+    // Search functionality
+    const searchIcon = document.getElementById('searchIcon');
+    const searchDropdown = document.getElementById('searchDropdown');
+    const searchInput = document.getElementById('searchDivinerCommunity');
+    const searchBtn = document.getElementById('searchBtnCommunity');
+    const suggestionsList = document.getElementById('searchSuggestionsCommunity');
+    
+    // Toggle search dropdown
+    searchIcon.addEventListener('click', (e) => {
+      e.preventDefault();
+      searchDropdown.style.display = searchDropdown.style.display === 'none' ? 'block' : 'none';
+      if (searchDropdown.style.display === 'block') {
+        searchInput.focus();
+      }
+    });
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!searchIcon.contains(e.target) && !searchDropdown.contains(e.target)) {
+        searchDropdown.style.display = 'none';
+      }
+    });
+    
+    // Search functionality
+    async function searchDiviners(query) {
+      if (!query.trim()) {
+        suggestionsList.innerHTML = '';
+        suggestionsList.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      
+      try {
+        const res = await fetch('data/diviners.json');
+        const diviners = await res.json();
+        
+        // 确保只显示真正匹配的结果
+        const queryLower = query.toLowerCase();
+        const filtered = diviners.filter(diviner => 
+          diviner.name.toLowerCase().includes(queryLower)
+        );
+        
+        // 对结果进行排序，将以搜索字符串开头的结果排在前面
+        const sorted = filtered.sort((a, b) => {
+          const aNameLower = a.name.toLowerCase();
+          const bNameLower = b.name.toLowerCase();
+          
+          // 检查是否以查询字符串开头
+          const aStartsWith = aNameLower.startsWith(queryLower);
+          const bStartsWith = bNameLower.startsWith(queryLower);
+          
+          // 以查询字符串开头的排在前面
+          if (aStartsWith && !bStartsWith) return -1;
+          if (!aStartsWith && bStartsWith) return 1;
+          
+          // 其他情况按名称字母顺序排序
+          return aNameLower.localeCompare(bNameLower);
+        });
+        
+        console.log('Search query:', queryLower);
+        console.log('Filtered results:', sorted);
+        
+        displaySuggestions(sorted);
+      } catch (error) {
+        console.error('Error searching diviners:', error);
+      }
+    }
+    
+    function displaySuggestions(diviners) {
+      suggestionsList.innerHTML = '';
+      suggestionsList.style.display = 'block';
+      
+      if (diviners.length === 0) {
+        const noResult = document.createElement('li');
+        noResult.textContent = 'No diviners found';
+        noResult.style.padding = '15px';
+        noResult.style.color = '#666';
+        noResult.style.textAlign = 'center';
+        suggestionsList.appendChild(noResult);
+      } else {
+        diviners.forEach(diviner => {
+          const li = document.createElement('li');
+          li.style.padding = '8px';
+          li.style.cursor = 'pointer';
+          li.style.borderBottom = '1px solid #f0f0f0';
+          li.innerHTML = `<div style="font-weight: bold;">${diviner.name}</div><div style="font-size: 12px; color: #666;">Rating: ${diviner.rating} ⭐</div>`;
+          
+          li.addEventListener('click', () => {
+            // Navigate to diviner page with the selected diviner
+            window.location.href = `diviner.html?id=${diviner.id}`;
+          });
+          
+          suggestionsList.appendChild(li);
+        });
+      }
+      
+      suggestionsList.setAttribute('aria-hidden', 'false');
+      
+      // Ensure dropdown is visible when there are suggestions
+      searchDropdown.style.display = 'block';
+    }
+    
+    // Event listeners
+    searchInput.addEventListener('input', () => {
+      searchDiviners(searchInput.value);
+    });
+    
+    searchBtn.addEventListener('click', () => {
+      if (searchInput.value.trim()) {
+        searchDiviners(searchInput.value);
+      }
+    });
+    
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        searchBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

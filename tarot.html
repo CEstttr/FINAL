@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tarot — CYAN's magician world</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.ico">
+</head>
+<body id="page-tarot">
+  <header class="header">
+    <div class="header-container">
+      <div class="header-content">
+        <div class="brand">
+          <div class="brand-logo">✨</div>
+          <h2 class="brand-title">CYAN's magician world</h2>
+        </div>
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="final-homework.html">Home</a></li>
+          <li><a class="nav-link" href="tarot.html">Tarot</a></li>
+          <li><a class="nav-link" href="community.html">Community</a></li>
+          <li><a class="nav-link" href="market.html">Market</a></li>
+          <li><a class="nav-link" href="diviners.html">Diviners</a></li>
+          <li class="search-icon-container" style="position: relative;">
+            <a href="#" class="nav-link" id="searchIcon" style="color: #6c63ff; text-decoration: none;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </a>
+            <div id="searchDropdown" style="display: none; position: absolute; top: 100%; left: 0; z-index: 1000; background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+              <label for="searchDivinerTarot" style="display: block; margin-bottom: 8px; font-size: 14px;">Search diviner by name</label>
+              <div style="display: flex; gap: 8px;">
+                <input id="searchDivinerTarot" type="search" placeholder="Search tarot diviner's name..." style="flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                <button id="searchBtnTarot" style="padding: 8px 12px; background: #6c63ff; color: white; border: none; border-radius: 4px; cursor: pointer;">Search</button>
+              </div>
+              <ul id="searchSuggestionsTarot" style="margin-top: 10px; padding: 0; list-style: none; max-height: 200px; overflow-y: auto;" aria-hidden="true"></ul>
+            </div>
+          </li>
+          <li style="position: relative;">
+            <a href="#" class="nav-link" id="userIcon" style="color: #6c63ff; text-decoration: none; margin-left: 8px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </a>
+            <div id="userMenu" style="display: none; position: absolute; top: 100%; right: 0; z-index: 1000; background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px 0; min-width: 180px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+              <a href="#" class="menu-item" style="display: block; padding: 10px 16px; color: #444; text-decoration: none; transition: background-color 0.2s;">Log in</a>
+              <a href="#" class="menu-item" style="display: block; padding: 10px 16px; color: #444; text-decoration: none; transition: background-color 0.2s;">Sign up</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    // Toggle user menu when clicking on user icon
+    document.getElementById('userIcon').addEventListener('click', function(e) {
+      e.preventDefault();
+      const userMenu = document.getElementById('userMenu');
+      userMenu.style.display = userMenu.style.display === 'none' ? 'block' : 'none';
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function(e) {
+      const userIcon = document.getElementById('userIcon');
+      const userMenu = document.getElementById('userMenu');
+      if (!userIcon.contains(e.target) && !userMenu.contains(e.target)) {
+        userMenu.style.display = 'none';
+      }
+    });
+  </script>
+
+  <main id="main-content">
+    <section id="hero">
+      <h1>Tarot Draw</h1>
+      <p>Draw three tarot cards to explore your destiny.</p>
+      <p>Choose different divination themes for personalized mystical guidance.</p>
+    </section>
+
+    
+      <section class="tarot-board-section">
+        <div class="tarot-stage">
+          <div class="slots" id="tarotBoard" aria-live="polite">
+            <div class="slot" data-index="0">
+              <div class="card back placeholder" aria-hidden="true"></div>
+            </div>
+              <div class="slot" data-index="1">
+                <div class="card back placeholder" aria-hidden="true"></div>
+              </div>
+              <div class="slot" data-index="2">
+                <div class="card back placeholder" aria-hidden="true"></div>
+              </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="drawBtn" class="button">Draw a card</button>
+          <button id="resetBtn" class="button secondary">Reset</button>
+          <div class="reading-types">
+            <button id="loveBtn" class="button small">Love</button>
+            <button id="careerBtn" class="button small">Career</button>
+            <button id="studyBtn" class="button small">Study</button>
+            <button id="lifeBtn" class="button small">Life</button>
+          </div>
+        </div>
+  
+        <!-- Decorative deck row: five face-down cards placed left-to-right (non-interactive) -->
+        <div class="deck-row" aria-hidden="true">
+          <div class="deck-card back d0"></div>
+          <div class="deck-card back d1"></div>
+          <div class="deck-card back d2"></div>
+          <div class="deck-card back d3"></div>
+          <div class="deck-card back d4"></div>
+        </div>
+      </section>
+
+    <section class="note-section">
+    </section>
+
+  </main>
+  
+  <footer id="footer">
+    <div class="footer-inner">
+      <p>Thanks for supporting this site. For questions contact: <a href="mailto:siyan.chen0130@outlook.com">siyan.chen0130@outlook.com</a></p>
+      <p>Feedback email: siyan.chen0130@outlook.com</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Search functionality
+    const searchIcon = document.getElementById('searchIcon');
+    const searchDropdown = document.getElementById('searchDropdown');
+    const searchInput = document.getElementById('searchDivinerTarot');
+    const searchBtn = document.getElementById('searchBtnTarot');
+    const suggestionsList = document.getElementById('searchSuggestionsTarot');
+    
+    // Toggle search dropdown
+    searchIcon.addEventListener('click', (e) => {
+      e.preventDefault();
+      searchDropdown.style.display = searchDropdown.style.display === 'none' ? 'block' : 'none';
+      if (searchDropdown.style.display === 'block') {
+        searchInput.focus();
+      }
+    });
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!searchIcon.contains(e.target) && !searchDropdown.contains(e.target)) {
+        searchDropdown.style.display = 'none';
+      }
+    });
+    
+    // Search functionality
+    async function searchDiviners(query) {
+      if (!query.trim()) {
+        suggestionsList.innerHTML = '';
+        suggestionsList.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      
+      try {
+        const res = await fetch('data/diviners.json');
+        const diviners = await res.json();
+        
+        // 确保只显示真正匹配的结果
+        const queryLower = query.toLowerCase();
+        const filtered = diviners.filter(diviner => 
+          diviner.name.toLowerCase().includes(queryLower)
+        );
+        
+        // 对结果进行排序，将以搜索字符串开头的结果排在前面
+        const sorted = filtered.sort((a, b) => {
+          const aNameLower = a.name.toLowerCase();
+          const bNameLower = b.name.toLowerCase();
+          
+          // 检查是否以查询字符串开头
+          const aStartsWith = aNameLower.startsWith(queryLower);
+          const bStartsWith = bNameLower.startsWith(queryLower);
+          
+          // 以查询字符串开头的排在前面
+          if (aStartsWith && !bStartsWith) return -1;
+          if (!aStartsWith && bStartsWith) return 1;
+          
+          // 其他情况按名称字母顺序排序
+          return aNameLower.localeCompare(bNameLower);
+        });
+        
+        console.log('Search query:', queryLower);
+        console.log('Filtered results:', sorted);
+        
+        displaySuggestions(sorted);
+      } catch (error) {
+        console.error('Error searching diviners:', error);
+      }
+    }
+    
+    function displaySuggestions(diviners) {
+        suggestionsList.innerHTML = '';
+        suggestionsList.style.display = 'block';
+        
+        if (diviners.length === 0) {
+          const noResult = document.createElement('li');
+          noResult.textContent = 'No diviners found';
+          noResult.style.padding = '15px';
+          noResult.style.color = '#666';
+          noResult.style.textAlign = 'center';
+          suggestionsList.appendChild(noResult);
+        } else {
+          diviners.forEach(diviner => {
+            const li = document.createElement('li');
+            li.style.padding = '8px';
+            li.style.cursor = 'pointer';
+            li.style.borderBottom = '1px solid #f0f0f0';
+            li.innerHTML = `<div style="font-weight: bold;">${diviner.name}</div><div style="font-size: 12px; color: #666;">Rating: ${diviner.rating} ⭐</div>`;
+            
+            li.addEventListener('click', () => {
+              // Navigate to diviner page with the selected diviner
+              window.location.href = `diviner.html?id=${diviner.id}`;
+            });
+            
+            suggestionsList.appendChild(li);
+          });
+        }
+        
+        suggestionsList.setAttribute('aria-hidden', 'false');
+        
+        // Ensure dropdown is visible when there are suggestions
+        searchDropdown.style.display = 'block';
+      }
+    
+    // Event listeners
+    searchInput.addEventListener('input', () => {
+      searchDiviners(searchInput.value);
+    });
+    
+    searchBtn.addEventListener('click', () => {
+      if (searchInput.value.trim()) {
+        searchDiviners(searchInput.value);
+      }
+    });
+    
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        searchBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Market — CYAN's magician world (prototype)</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.ico">
+  <style>
+    .product-card {
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e0e0e0;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .product-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    .product-info {
+      padding: 15px;
+      background-color: white;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      z-index: 1000;
+    }
+    .modal-content {
+      background-color: white;
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 10px;
+      width: 80%;
+      max-width: 900px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .close-modal {
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: #333;
+    }
+    .product-detail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .product-image-large {
+      flex: 1;
+      min-width: 300px;
+    }
+    .product-image-large img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .product-details {
+      flex: 1;
+      min-width: 300px;
+    }
+    .product-details h2 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .seller-info {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #e0e0e0;
+    }
+    .seller-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .seller-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .tag {
+      display: inline-block;
+      background-color: #f0f0f0;
+      padding: 5px 10px;
+      border-radius: 4px;
+      margin-right: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body id="page-market">
+  <header class="header">
+    <div class="header-container">
+      <div class="header-content">
+        <div class="brand">
+          <div class="brand-logo">✨</div>
+          <h2 class="brand-title">CYAN's magician world</h2>
+        </div>
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="final-homework.html">Home</a></li>
+          <li><a class="nav-link" href="tarot.html">Tarot</a></li>
+          <li><a class="nav-link" href="community.html">Community</a></li>
+          <li><a class="nav-link" href="market.html">Market</a></li>
+          <li><a class="nav-link" href="diviners.html">Diviners</a></li>
+          <li class="search-icon-container" style="position: relative;">
+            <a href="#" class="nav-link" id="searchIcon" style="color: #6c63ff; text-decoration: none;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </a>
+            <div id="searchDropdown" style="display: none; position: absolute; top: 100%; left: 0; z-index: 1000; background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; min-width: 300px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+              <label for="searchDivinerMarket" style="display: block; margin-bottom: 8px; font-size: 14px;">Search diviner by name</label>
+              <div style="display: flex; gap: 8px;">
+                <input id="searchDivinerMarket" type="search" placeholder="Search tarot diviner's name..." style="flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                <button id="searchBtnMarket" style="padding: 8px 12px; background: #6c63ff; color: white; border: none; border-radius: 4px; cursor: pointer;">Search</button>
+              </div>
+              <ul id="searchSuggestionsMarket" style="margin-top: 10px; padding: 0; list-style: none; max-height: 200px; overflow-y: auto;" aria-hidden="true"></ul>
+            </div>
+          </li>
+          <li style="position: relative;">
+            <a href="#" class="nav-link" id="userIcon" style="color: #6c63ff; text-decoration: none; margin-left: 8px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </a>
+            <div id="userMenu" style="display: none; position: absolute; top: 100%; right: 0; z-index: 1000; background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px 0; min-width: 180px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+              <a href="#" class="menu-item" style="display: block; padding: 10px 16px; color: #444; text-decoration: none; transition: background-color 0.2s;">Log in</a>
+              <a href="#" class="menu-item" style="display: block; padding: 10px 16px; color: #444; text-decoration: none; transition: background-color 0.2s;">Sign up</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    // Toggle user menu when clicking on user icon
+    document.getElementById('userIcon').addEventListener('click', function(e) {
+      e.preventDefault();
+      const userMenu = document.getElementById('userMenu');
+      userMenu.style.display = userMenu.style.display === 'none' ? 'block' : 'none';
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function(e) {
+      const userIcon = document.getElementById('userIcon');
+      const userMenu = document.getElementById('userMenu');
+      if (!userIcon.contains(e.target) && !userMenu.contains(e.target)) {
+        userMenu.style.display = 'none';
+      }
+    });
+  </script>
+
+  <main id="main-content">
+    <section id="hero">
+      <h1>Market</h1>
+      <p>Explore our carefully selected marketplace of magical items, discover high-quality tarot decks, crystal balls, and mystical tools.</p>
+      <p>Begin your magical journey with these special items.</p>
+    </section>
+
+    <section style="margin-top:18px;">
+        <div class="grid-container">
+          <div class="product-card" data-id="1">
+            <img src="public/images/套装1.webp" alt="Rider-Waite Tarot Deck">
+            <div class="product-info">
+              <h3>Rider-Waite Tarot Deck</h3>
+              <p>Price: $65 · Seller: @tarot_master</p>
+            </div>
+          </div>
+          <div class="product-card" data-id="2">
+            <img src="public/images/套装2.jpg" alt="Thoth Tarot Collection">
+            <div class="product-info">
+              <h3>Thoth Tarot Collection</h3>
+              <p>Price: $55 · Seller: @mystic_trader</p>
+            </div>
+          </div>
+          <div class="product-card" data-id="3">
+            <img src="public/images/套装3.jpg" alt="Crystal Ball & Tarot Set">
+            <div class="product-info">
+              <h3>Crystal Ball & Tarot Set</h3>
+              <p>Price: $85 · Seller: @magic_collection</p>
+            </div>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal()">&times;</button>
+      <div id="productDetail" class="product-detail">
+        <!-- Content will be inserted here dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer">
+    <div class="footer-inner">
+      <p>Thanks for supporting this site. For questions contact: <a href="mailto:siyan.chen0130@outlook.com">siyan.chen0130@outlook.com</a></p>
+      <p>Feedback email: siyan.chen0130@outlook.com</p>
+    </div>
+  </footer>
+  
+  <script>
+    // Product data
+    const products = [
+      {
+        id: 1,
+        name: "Rider-Waite Tarot Deck",
+        description: "The classic Rider-Waite tarot deck with 78 beautifully illustrated cards. Includes a comprehensive guidebook with interpretations for beginners and experienced readers alike.",
+        image: "public/images/套装1.webp",
+        price: "$65",
+        condition: "New",
+        freeShipping: true,
+        pickupAvailable: true,
+        seller: {
+          username: "@tarot_master",
+          avatar: "public/images/17.jpg",
+          location: "Mystic Town, Magic Valley"
+        }
+      },
+      {
+        id: 2,
+        name: "Thoth Tarot Collection",
+        description: "A stunning Thoth tarot deck designed by Aleister Crowley and illustrated by Lady Frieda Harris. Features rich symbolism and deep esoteric wisdom for advanced readings.",
+        image: "public/images/套装2.jpg",
+        price: "$55",
+        condition: "Like New",
+        freeShipping: false,
+        pickupAvailable: true,
+        seller: {
+          username: "@mystic_trader",
+          avatar: "public/images/18.jpg",
+          location: "Enchanted City, Crystal Lake"
+        }
+      },
+      {
+        id: 3,
+        name: "Crystal Ball & Tarot Set",
+        description: "Complete divination kit including a 3-inch crystal ball, premium tarot deck, velvet reading cloth, and wooden storage box. Perfect for professional diviners.",
+        image: "public/images/套装3.jpg",
+        price: "$85",
+        condition: "New",
+        freeShipping: true,
+        pickupAvailable: false,
+        seller: {
+          username: "@magic_collection",
+          avatar: "public/images/19.jpg",
+          location: "Wizard's Village, Star Mountain"
+        }
+      }
+    ];
+
+    // Open modal when product card is clicked
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const productId = parseInt(this.getAttribute('data-id'));
+        showProductDetail(productId);
+      });
+    });
+
+    // Show product detail
+    function showProductDetail(productId) {
+      const product = products.find(p => p.id === productId);
+      if (product) {
+        const modal = document.getElementById('productModal');
+        const productDetail = document.getElementById('productDetail');
+        
+        productDetail.innerHTML = `
+          <div class="product-image-large">
+            <img src="${product.image}" alt="${product.name}">
+          </div>
+          <div class="product-details">
+            <h2>${product.name}</h2>
+            <p style="font-size: 24px; color: #e74c3c; margin: 20px 0;">${product.price}</p>
+            
+            <div>
+              <h3>Product Description</h3>
+              <p>${product.description}</p>
+            </div>
+            
+            <div style="margin: 20px 0;">
+              <span class="tag">Condition: ${product.condition}</span>
+              <span class="tag">${product.freeShipping ? 'Free Shipping' : 'Shipping Fee Apply'}</span>
+              <span class="tag">${product.pickupAvailable ? 'Pickup Available' : 'Delivery Only'}</span>
+            </div>
+            
+            <div class="seller-info">
+              <h3>Seller Information</h3>
+              <div class="seller-header">
+                <img src="${product.seller.avatar}" alt="${product.seller.username}" class="seller-avatar">
+                <div>
+                  <p style="font-weight: bold;">${product.seller.username}</p>
+                  <p>${product.seller.location}</p>
+                </div>
+              </div>
+              <button id="contactSellerBtn" style="margin-top: 20px; padding: 10px 20px; background-color: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer;">Contact Seller</button>
+            </div>
+          </div>
+        `;
+        
+        modal.style.display = 'block';
+      }
+    }
+
+    // Close modal
+    function closeModal() {
+      document.getElementById('productModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.addEventListener('click', function(event) {
+      const modal = document.getElementById('productModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    // Add event listener for Contact Seller button (dynamically added to the DOM)
+    document.getElementById('productDetail').addEventListener('click', function(e) {
+      if (e.target.id === 'contactSellerBtn' || e.target.closest('#contactSellerBtn')) {
+        // Show sign up first modal
+        const modal = document.createElement('div');
+        modal.style.cssText = `
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0,0,0,0.5);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          z-index: 9999;
+          font-family: Arial, sans-serif;
+        `;
+        
+        const modalContent = document.createElement('div');
+        modalContent.style.cssText = `
+          background: white;
+          padding: 20px 30px;
+          border-radius: 8px;
+          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+          text-align: center;
+          min-width: 300px;
+        `;
+        
+        const modalTitle = document.createElement('div');
+        modalTitle.textContent = 'Message';
+        modalTitle.style.cssText = `
+          font-weight: bold;
+          margin-bottom: 15px;
+          font-size: 18px;
+        `;
+        
+        const modalText = document.createElement('div');
+        modalText.textContent = 'please sign up first';
+        modalText.style.marginBottom = '20px';
+        
+        const okButton = document.createElement('button');
+        okButton.textContent = 'OK';
+        okButton.style.cssText = `
+          background: #6c63ff;
+          color: white;
+          border: none;
+          padding: 8px 20px;
+          border-radius: 4px;
+          cursor: pointer;
+          font-size: 16px;
+        `;
+        
+        okButton.addEventListener('click', function() {
+          document.body.removeChild(modal);
+        });
+        
+        modalContent.appendChild(modalTitle);
+        modalContent.appendChild(modalText);
+        modalContent.appendChild(okButton);
+        modal.appendChild(modalContent);
+        document.body.appendChild(modal);
+      }
+    });
+  </script>
+  <script>
+    // Search functionality
+    const searchIcon = document.getElementById('searchIcon');
+    const searchDropdown = document.getElementById('searchDropdown');
+    const searchInput = document.getElementById('searchDivinerMarket');
+    const searchBtn = document.getElementById('searchBtnMarket');
+    const suggestionsList = document.getElementById('searchSuggestionsMarket');
+    
+    // Toggle search dropdown
+    searchIcon.addEventListener('click', (e) => {
+      e.preventDefault();
+      searchDropdown.style.display = searchDropdown.style.display === 'none' ? 'block' : 'none';
+      if (searchDropdown.style.display === 'block') {
+        searchInput.focus();
+      }
+    });
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!searchIcon.contains(e.target) && !searchDropdown.contains(e.target)) {
+        searchDropdown.style.display = 'none';
+      }
+    });
+    
+    // Search functionality
+    async function searchDiviners(query) {
+      if (!query.trim()) {
+        suggestionsList.innerHTML = '';
+        suggestionsList.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      
+      try {
+        const res = await fetch('data/diviners.json');
+        const diviners = await res.json();
+        
+        // 确保只显示真正匹配的结果
+        const queryLower = query.toLowerCase();
+        const filtered = diviners.filter(diviner => 
+          diviner.name.toLowerCase().includes(queryLower)
+        );
+        
+        // 对结果进行排序，将以搜索字符串开头的结果排在前面
+        const sorted = filtered.sort((a, b) => {
+          const aNameLower = a.name.toLowerCase();
+          const bNameLower = b.name.toLowerCase();
+          
+          // 检查是否以查询字符串开头
+          const aStartsWith = aNameLower.startsWith(queryLower);
+          const bStartsWith = bNameLower.startsWith(queryLower);
+          
+          // 以查询字符串开头的排在前面
+          if (aStartsWith && !bStartsWith) return -1;
+          if (!aStartsWith && bStartsWith) return 1;
+          
+          // 其他情况按名称字母顺序排序
+          return aNameLower.localeCompare(bNameLower);
+        });
+        
+        console.log('Search query:', queryLower);
+        console.log('Filtered results:', sorted);
+        
+        displaySuggestions(sorted);
+      } catch (error) {
+        console.error('Error searching diviners:', error);
+      }
+    }
+    
+    function displaySuggestions(diviners) {
+      suggestionsList.innerHTML = '';
+      suggestionsList.style.display = 'block';
+      
+      if (diviners.length === 0) {
+        const noResult = document.createElement('li');
+        noResult.textContent = 'No diviners found';
+        noResult.style.padding = '15px';
+        noResult.style.color = '#666';
+        noResult.style.textAlign = 'center';
+        suggestionsList.appendChild(noResult);
+      } else {
+        diviners.forEach(diviner => {
+          const li = document.createElement('li');
+          li.style.padding = '8px';
+          li.style.cursor = 'pointer';
+          li.style.borderBottom = '1px solid #f0f0f0';
+          li.innerHTML = `<div style="font-weight: bold;">${diviner.name}</div><div style="font-size: 12px; color: #666;">Rating: ${diviner.rating} ⭐</div>`;
+          
+          li.addEventListener('click', () => {
+            // Navigate to diviner page with the selected diviner
+            window.location.href = `diviner.html?id=${diviner.id}`;
+          });
+          
+          suggestionsList.appendChild(li);
+        });
+      }
+      
+      suggestionsList.setAttribute('aria-hidden', 'false');
+      
+      // Ensure dropdown is visible when there are suggestions
+      searchDropdown.style.display = 'block';
+    }
+    
+    // Event listeners
+    searchInput.addEventListener('input', () => {
+      searchDiviners(searchInput.value);
+    });
+    
+    searchBtn.addEventListener('click', () => {
+      if (searchInput.value.trim()) {
+        searchDiviners(searchInput.value);
+      }
+    });
+    
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        searchBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

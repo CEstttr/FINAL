@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "King",
+    "image": "public/images/国王.jpg",
+    "meaning": "Represents leadership, authority, and stability. Suggests taking charge with wisdom, making balanced decisions, and establishing clear boundaries."
+  },
+  {
+    "id": 2,
+    "name": "Queen",
+    "image": "public/images/皇后.jpg",
+    "meaning": "Embodies nurturing energy, intuition, and creativity. Encourages trusting your inner wisdom, embracing creativity, and creating harmony in relationships."
+  },
+  {
+    "id": 3,
+    "name": "Cup",
+    "image": "public/images/圣杯.jpg",
+    "meaning": "Symbolizes emotions, relationships, and love. Suggests nurturing connections, expressing feelings openly, and finding emotional fulfillment."
+  },
+  {
+    "id": 4,
+    "name": "Sun",
+    "image": "public/images/太阳.jpg",
+    "meaning": "Represents success, vitality, and happiness. Indicates optimism, growth, and new opportunities. Your efforts will likely be rewarded with positive outcomes."
+  },
+  {
+    "id": 5,
+    "name": "Fool",
+    "image": "public/images/愚者.jpg",
+    "meaning": "Signifies new beginnings and adventure. Encourages embracing the unknown with courage, trusting your journey, and taking risks for growth."
+  },
+  {
+    "id": 6,
+    "name": "Justice",
+    "image": "public/images/正义.jpg",
+    "meaning": "Symbolizes fairness, balance, and truth. Suggests making decisions based on integrity, considering all perspectives, and seeking harmony in life."
+  }
+]
